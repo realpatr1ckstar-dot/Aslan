@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<!--
+  Одностраничный сайт для новых клиентов зала.
+  Полностью автономен: без внешних шрифтов, скриптов, карт, форм с отправкой на сервер.
+  Всё, что нужно заменить под свой зал, отмечено пометкой ЗАМЕНИТЕ.
+  Достаточно открыть файл двойным кликом в браузере — сервер не требуется.
+-->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атлет — знакомство для новых клиентов</title>
+<style>
+  :root{
+    --bg: #F5F1E8;
+    --ink: #1E2A24;
+    --ink-soft: #4B584F;
+    --brand: #1F5E4C;
+    --brand-dark: #153F32;
+    --accent: #E2A33D;
+    --accent-2: #BE4B36;
+    --card: #FCFAF3;
+    --line: #DAD2BC;
+    --radius-s: 6px;
+    --radius-l: 22px;
+    --shadow: 5px 5px 0 rgba(21,63,50,0.14);
+    --maxw: 1040px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3{
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-weight: 700;
+    color: var(--brand-dark);
+    margin: 0 0 .4em;
+    letter-spacing: -0.01em;
+  }
+
+  p{ margin: 0 0 1em; color: var(--ink-soft); }
+
+  a{ color: var(--brand-dark); }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section{ padding: 72px 0; }
+  section + section{ border-top: 1px solid var(--line); }
+
+  /* ---------- шапка ---------- */
+  .topbar{
+    position: sticky; top:0; z-index: 20;
+    background: rgba(245,241,232,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content: space-between;
+    padding-top: 14px; padding-bottom: 14px;
+    gap: 16px;
+  }
+  .wordmark{
+    font-family: Georgia, serif;
+    font-weight:700; font-size: 1.25rem; color: var(--brand-dark);
+    white-space: nowrap;
+  }
+  .wordmark span{ color: var(--accent-2); }
+
+  .steps{
+    display:flex; align-items:center; gap: 10px;
+    font-size: .82rem; color: var(--ink-soft);
+  }
+  .steps__dot{
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family: Georgia, serif; font-weight:700; color: var(--ink-soft);
+    background: var(--card);
+    transition: .25s;
+  }
+  .steps__item{ display:flex; align-items:center; gap:8px; }
+  .steps__item.is-active .steps__dot{
+    background: var(--brand); border-color: var(--brand); color: #fff;
+  }
+  .steps__item.is-active .steps__label{ color: var(--brand-dark); font-weight:600; }
+  .steps__label{ display:none; }
+  .steps__line{ width: 18px; height:1px; background: var(--line); }
+
+  .btn-call{
+    flex-shrink:0;
+    background: var(--accent);
+    color: var(--brand-dark);
+    text-decoration:none;
+    font-weight:700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: .9rem;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 720px){
+    .steps__label{ display:inline; }
+  }
+
+  /* ---------- герой ---------- */
+  .hero .wrap{
+    display:grid; gap: 40px;
+    padding-top: 20px;
+  }
+  .hero h1{ font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.08; }
+  .hero .lede{ font-size: 1.08rem; max-width: 46ch; }
+
+  .hero-cta{
+    display:inline-block;
+    background: var(--brand);
+    color:#fff; text-decoration:none;
+    font-weight:700;
+    padding: 14px 26px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+  }
+  .hero-cta:hover{ background: var(--brand-dark); }
+
+  .plan{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 26px;
+  }
+  .plan h2{ font-size: 1.05rem; margin-bottom: 18px; }
+  .plan ol{ margin:0; padding-left: 0; list-style: none; display:grid; gap: 16px; }
+  .plan li{ display:flex; gap: 12px; align-items:flex-start; }
+  .plan .num{
+    flex-shrink:0; width: 28px; height:28px; border-radius:50%;
+    background: var(--brand); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family: Georgia, serif; font-weight:700; font-size: .9rem;
+  }
+  .plan strong{ display:block; color: var(--ink); }
+  .plan .minor{ color: var(--ink-soft); font-size: .92rem; }
+
+  @media (min-width: 860px){
+    .hero .wrap{ grid-template-columns: 1.15fr .85fr; align-items:start; }
+  }
+
+  /* ---------- заголовки секций ---------- */
+  .section-head{ max-width: 56ch; margin-bottom: 36px; }
+  .section-head h2{ font-size: clamp(1.6rem, 3.4vw, 2.1rem); }
+
+  /* ---------- тренеры ---------- */
+  .trainers-grid{
+    display:grid; gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  .trainer-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display:flex; flex-direction:column; gap: 12px;
+    transition: transform .2s;
+  }
+  .trainer-card.is-selected{
+    border-color: var(--brand);
+    outline: 2px solid var(--brand);
+    outline-offset: -1px;
+  }
+  .avatar{
+    width: 54px; height:54px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-family: Georgia, serif; font-weight:700; font-size: 1.1rem;
+  }
+  .trainer-card h3{ font-size: 1.15rem; margin-bottom:2px; }
+  .trainer-role{ font-size: .85rem; color: var(--accent-2); font-weight:600; margin-bottom: 4px; }
+  .trainer-bio{ font-size: .92rem; color: var(--ink-soft); flex-grow:1; }
+  .trainer-meta{ font-size: .82rem; color: var(--ink-soft); }
+
+  .select-btn{
+    align-self: flex-start;
+    background: transparent;
+    border: 1.5px solid var(--brand);
+    color: var(--brand-dark);
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: .9rem;
+    font-family: inherit;
+  }
+  .select-btn:hover{ background: var(--brand); color:#fff; }
+  .trainer-card.is-selected .select-btn{ background: var(--brand); color:#fff; }
+  .trainer-card.is-selected .select-btn::after{ content: " ✓"; }
+
+  .selection-summary{
+    margin-top: 30px;
+    background: var(--brand-dark);
+    color: #fff;
+    border-radius: var(--radius-l);
+    padding: 24px 28px;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .selection-summary[hidden]{ display:none; }
+  .selection-summary p{ color: #E9E4D6; margin:0; }
+  .selection-summary strong{ color:#fff; }
+  .selection-summary a{
+    background: var(--accent);
+    color: var(--brand-dark);
+    text-decoration:none;
+    font-weight:700;
+    padding: 11px 20px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* ---------- прайс ---------- */
+  .price-grid{
+    display:grid; gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .price-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    padding: 24px;
+    display:flex; flex-direction:column;
+  }
+  .price-card.is-popular{
+    border: 2px solid var(--brand);
+    box-shadow: var(--shadow);
+  }
+  .price-card .tag{
+    font-size: .78rem; color: var(--brand); font-weight:700; margin-bottom: 8px;
+  }
+  .price-card h3{ font-size: 1.05rem; margin-bottom: 6px; }
+  .price-card .amount{
+    font-family: Georgia, serif; font-size: 1.9rem; font-weight:700;
+    color: var(--ink); margin: 6px 0 14px;
+  }
+  .price-card .amount sup{ font-size: 1rem; font-weight: 400; color: var(--ink-soft); }
+  .price-card ul{ margin:0 0 0; padding-left: 18px; color: var(--ink-soft); font-size: .92rem; flex-grow:1; }
+  .price-card li{ margin-bottom: 6px; }
+
+  .price-note{ margin-top: 24px; font-size: .88rem; color: var(--ink-soft); }
+
+  /* ---------- контакты ---------- */
+  .contacts-grid{ display:grid; gap: 40px; }
+  @media (min-width: 800px){
+    .contacts-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  .contact-block h3{ font-size: 1rem; margin-bottom: 10px; }
+  .hours-table{ width:100%; border-collapse: collapse; font-size: .95rem; }
+  .hours-table td{ padding: 6px 0; border-bottom: 1px dashed var(--line); color: var(--ink-soft); }
+  .hours-table td:last-child{ text-align:right; color: var(--ink); font-weight:600; }
+
+  .contact-actions{ display:grid; gap: 12px; margin-top: 6px; }
+  .contact-btn{
+    display:flex; align-items:center; justify-content:space-between;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    padding: 16px 18px;
+    text-decoration:none;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .contact-btn:hover{ border-color: var(--brand); }
+  .contact-btn small{ display:block; font-weight:400; color: var(--ink-soft); margin-top:2px; }
+  .contact-btn .arrow{ color: var(--brand); font-size: 1.2rem; }
+
+  footer{
+    padding: 30px 0 40px;
+    text-align:center;
+    font-size: .85rem;
+    color: var(--ink-soft);
+  }
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px; overflow:hidden;
+    clip: rect(0 0 0 0); white-space:nowrap;
+  }
+
+  :focus-visible{
+    outline: 2.5px solid var(--accent-2);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="wordmark">Атлет<span>.</span></div>
+    <nav class="steps" aria-label="Ваш маршрут знакомства с залом">
+      <div class="steps__item is-active" data-step="hero">
+        <span class="steps__dot">1</span><span class="steps__label">Знакомство</span>
+      </div>
+      <div class="steps__line" aria-hidden="true"></div>
+      <div class="steps__item" data-step="trainers">
+        <span class="steps__dot">2</span><span class="steps__label">Тренер</span>
+      </div>
+      <div class="steps__line" aria-hidden="true"></div>
+      <div class="steps__item" data-step="contacts">
+        <span class="steps__dot">3</span><span class="steps__label">Контакты</span>
+      </div>
+    </nav>
+    <!-- ЗАМЕНИТЕ номер телефона на свой -->
+    <a class="btn-call" href="tel:+77001234567">Позвонить</a>
+  </div>
+</div>
+
+<main>
+
+  <section id="hero" class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Добро пожаловать в Атлет</h1>
+        <p class="lede">
+          Эта страница — короткое знакомство перед вашим первым визитом. Пятнадцать минут,
+          и вы будете знать, с каким тренером стоит начать и сколько это стоит.
+          Никакой лишней информации — только то, что нужно перед первой тренировкой.
+        </p>
+        <a class="hero-cta" href="#trainers">Выбрать тренера</a>
+      </div>
+      <div class="plan">
+        <h2>Как устроено знакомство</h2>
+        <ol>
+          <li>
+            <span class="num">1</span>
+            <span>
+              <strong>Вы читаете это приветствие</strong>
+              <span class="minor">Коротко о зале и о том, чего ждать от первого визита.</span>
+            </span>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <span>
+              <strong>Выбираете тренера</strong>
+              <span class="minor">Смотрите, кто чем занимается, и отмечаете того, кто ближе.</span>
+            </span>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <span>
+              <strong>Оставляете контакты</strong>
+              <span class="minor">Звоните или пишите — согласуем удобное время пробной тренировки.</span>
+            </span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="trainers">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Выберите тренера, который вам ближе</h2>
+        <p>У каждого свой подход и своя специализация. Отметьте того, с кем хотели бы начать —
+           это поможет администратору сразу предложить удобное время.</p>
+      </div>
+
+      <div class="trainers-grid" id="trainersGrid">
+
+        <div class="trainer-card">
+          <div class="avatar" style="background:#1F5E4C">АС</div>
+          <h3>Айгерим Сатпаева</h3>
+          <div class="trainer-role">Силовые тренировки, растяжка</div>
+          <p class="trainer-bio">Начинает с техники, а не с веса. Хороший выбор, если раньше в зал не ходили
+             и хочется разобраться без спешки.</p>
+          <p class="trainer-meta">Опыт — 6 лет</p>
+          <button class="select-btn" type="button" data-name="Айгерим Сатпаева" data-role="Силовые тренировки, растяжка">Выбрать тренера</button>
+        </div>
+
+        <div class="trainer-card">
+          <div class="avatar" style="background:#BE4B36">ДО</div>
+          <h3>Данияр Оспанов</h3>
+          <div class="trainer-role">Функциональный тренинг, кроссфит</div>
+          <p class="trainer-bio">Тренировки в высоком темпе, с акцентом на выносливость и координацию.
+             Подойдёт, если любите работать на результат и не боитесь нагрузки.</p>
+          <p class="trainer-meta">Опыт — 8 лет</p>
+          <button class="select-btn" type="button" data-name="Данияр Оспанов" data-role="Функциональный тренинг, кроссфит">Выбрать тренера</button>
+        </div>
+
+        <div class="trainer-card">
+          <div class="avatar" style="background:#E2A33D">МК</div>
+          <h3>Мария Ким</h3>
+          <div class="trainer-role">Йога, пилатес, восстановление</div>
+          <p class="trainer-bio">Работает с дыханием, осанкой и подвижностью суставов. Часто выбирают
+             после травм или долгого перерыва в спорте.</p>
+          <p class="trainer-meta">Опыт — 5 лет</p>
+          <button class="select-btn" type="button" data-name="Мария Ким" data-role="Йога, пилатес, восстановление">Выбрать тренера</button>
+        </div>
+
+        <div class="trainer-card">
+          <div class="avatar" style="background:#153F32">ТА</div>
+          <h3>Тимур Ахметов</h3>
+          <div class="trainer-role">Бокс, кардио, работа с новичками</div>
+          <p class="trainer-bio">Объясняет каждое движение простыми словами и следит за техникой на
+             каждом подходе. Отлично подходит для первого месяца в зале.</p>
+          <p class="trainer-meta">Опыт — 10 лет</p>
+          <button class="select-btn" type="button" data-name="Тимур Ахметов" data-role="Бокс, кардио, работа с новичками">Выбрать тренера</button>
+        </div>
+
+      </div>
+
+      <div class="selection-summary" id="selectionSummary" hidden>
+        <p>Вы выбрали тренера: <strong id="selectionName"></strong></p>
+        <!-- ЗАМЕНИТЕ номер WhatsApp на свой (в международном формате, без плюса и пробелов) -->
+        <a id="selectionLink" href="#" target="_blank" rel="noopener">Записаться на пробную тренировку</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Прайс</h2>
+        <p>Понятные варианты без скрытых условий. Если не уверены, что подойдёт — начните с разового
+           посещения или пробной тренировки с выбранным тренером.</p>
+      </div>
+
+      <div class="price-grid">
+
+        <div class="price-card">
+          <div class="tag">Для знакомства</div>
+          <h3>Разовое посещение</h3>
+          <div class="amount">3 500 <sup>₸</sup></div>
+          <ul>
+            <li>Доступ в зал на один день</li>
+            <li>Все тренажёрные зоны</li>
+            <li>Раздевалка и душ</li>
+          </ul>
+        </div>
+
+        <div class="price-card">
+          <div class="tag">На месяц</div>
+          <h3>Абонемент, 8 занятий</h3>
+          <div class="amount">22 000 <sup>₸</sup></div>
+          <ul>
+            <li>8 посещений в течение месяца</li>
+            <li>Свободный выбор времени</li>
+            <li>Заморозка на 7 дней при необходимости</li>
+          </ul>
+        </div>
+
+        <div class="price-card is-popular">
+          <div class="tag">Самый популярный</div>
+          <h3>Безлимит на месяц</h3>
+          <div class="amount">28 000 <sup>₸</sup></div>
+          <ul>
+            <li>Неограниченные посещения</li>
+            <li>Групповые занятия включены</li>
+            <li>Заморозка на 14 дней при необходимости</li>
+          </ul>
+        </div>
+
+        <div class="price-card">
+          <div class="tag">С тренером</div>
+          <h3>Персональная тренировка</h3>
+          <div class="amount">6 000 <sup>₸</sup></div>
+          <ul>
+            <li>Одно занятие, 60 минут</li>
+            <li>Индивидуальная программа</li>
+            <li>Дешевле пакетом от 5 занятий</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <p class="price-note">Цены указаны на текущий период и могут измениться — актуальную стоимость
+         всегда можно уточнить у администратора при звонке.</p>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Контакты</h2>
+        <p>Оставьте себе эту страницу под рукой — здесь всё, что нужно, чтобы доехать до зала
+           и договориться о первом визите.</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-block">
+          <h3>Адрес и часы работы</h3>
+          <!-- ЗАМЕНИТЕ адрес на свой -->
+          <p>г. Алматы, ул. Абая, 15</p>
+          <table class="hours-table">
+            <tr><td>Понедельник — пятница</td><td>07:00 – 23:00</td></tr>
+            <tr><td>Суббота — воскресенье</td><td>09:00 – 21:00</td></tr>
+          </table>
+        </div>
+
+        <div class="contact-block">
+          <h3>Связаться с нами</h3>
+          <div class="contact-actions">
+            <!-- ЗАМЕНИТЕ номера и ссылки на свои -->
+            <a class="contact-btn" href="tel:+77001234567">
+              <span>Позвонить<small>+7 700 123-45-67</small></span>
+              <span class="arrow">↗</span>
+            </a>
+            <a class="contact-btn" href="https://wa.me/77001234567" target="_blank" rel="noopener">
+              <span>Написать в WhatsApp<small>Ответим в течение дня</small></span>
+              <span class="arrow">↗</span>
+            </a>
+            <a class="contact-btn" href="https://instagram.com/atlet.gym" target="_blank" rel="noopener">
+              <span>Instagram зала<small>@atlet.gym</small></span>
+              <span class="arrow">↗</span>
+            </a>
+            <a class="contact-btn" href="mailto:hello@atlet-gym.kz">
+              <span>Написать на почту<small>hello@atlet-gym.kz</small></span>
+              <span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Атлет — зал для тех, кто начинает или возвращается к спорту.</div>
+</footer>
+
+<script>
+  // Выбор тренера: подсветка карточки и сборка ссылки на запись
+  (function(){
+    var grid = document.getElementById('trainersGrid');
+    var summary = document.getElementById('selectionSummary');
+    var nameEl = document.getElementById('selectionName');
+    var linkEl = document.getElementById('selectionLink');
+
+    grid.addEventListener('click', function(e){
+      var btn = e.target.closest('.select-btn');
+      if(!btn) return;
+
+      grid.querySelectorAll('.trainer-card.is-selected').forEach(function(c){
+        c.classList.remove('is-selected');
+      });
+      var card = btn.closest('.trainer-card');
+      card.classList.add('is-selected');
+
+      var name = btn.getAttribute('data-name');
+      var role = btn.getAttribute('data-role');
+
+      nameEl.textContent = name;
+      var text = encodeURIComponent('Здравствуйте! Хочу записаться на пробную тренировку к ' + name + ' (' + role + ').');
+      // ЗАМЕНИТЕ номер на свой WhatsApp (тот же, что и в блоке контактов)
+      linkEl.href = 'https://wa.me/77001234567?text=' + text;
+
+      summary.hidden = false;
+    });
+  })();
+
+  // Индикатор шагов знакомства: подсвечивает текущий раздел при прокрутке
+  (function(){
+    var items = document.querySelectorAll('.steps__item');
+    var map = {};
+    items.forEach(function(item){ map[item.getAttribute('data-step')] = item; });
+
+    var sections = ['hero', 'trainers', 'contacts']
+      .map(function(id){ return document.getElementById(id); })
+      .filter(Boolean);
+
+    if(!('IntersectionObserver' in window)) return;
+
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          items.forEach(function(item){ item.classList.remove('is-active'); });
+          var active = map[entry.target.id];
+          if(active) active.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(function(s){ observer.observe(s); });
+  })();
+</script>
+
+</body>
+</html>
